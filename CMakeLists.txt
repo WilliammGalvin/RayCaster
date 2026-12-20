@@ -16,6 +16,13 @@ include_directories("/opt/homebrew/include")
 link_directories("/opt/homebrew/lib")
 target_link_libraries(RayCaster PRIVATE GLUT::GLUT)
 
+# Link math and GLU libraries (separate on Linux; part of libSystem /
+# the OpenGL framework on macOS)
+if(UNIX AND NOT APPLE)
+    find_library(GLU_LIBRARY GLU REQUIRED)
+    target_link_libraries(RayCaster PRIVATE m ${GLU_LIBRARY})
+endif()
+
 # Link against OpenGL framework
 find_library(OpenGL_LIBRARY OpenGL)
 if(OpenGL_LIBRARY)

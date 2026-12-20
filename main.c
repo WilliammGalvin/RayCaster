@@ -7,9 +7,11 @@
 
 float pX, pY, pDeltaX, pDeltaY, pAngle;
 
-const int mapTileWidth = 8;
-const int mapTileHeight = 8;
-const int tileSize = 64;
+enum {
+    mapTileWidth = 8,
+    mapTileHeight = 8,
+    tileSize = 64,
+};
 
 const int map[mapTileHeight][mapTileWidth] = {
     {1, 1, 1, 1, 1, 1, 1, 1},
